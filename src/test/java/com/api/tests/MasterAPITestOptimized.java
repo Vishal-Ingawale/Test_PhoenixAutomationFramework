@@ -1,8 +1,6 @@
 package com.api.tests;
 
 import com.api.constant.Role;
-import com.api.utils.AuthTokenProvider;
-import com.api.utils.ConfigManager;
 import com.api.utils.SpecUtil;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -12,7 +10,6 @@ import org.testng.annotations.Test;
 import static org.hamcrest.Matchers.*;
 
 public class MasterAPITestOptimized {
-
     @Test(description = "Verify if the master api is giving correct response", groups={"api","smoke","regression"})
     public void masterAPITest(){
         RestAssured.given()
@@ -28,6 +25,7 @@ public class MasterAPITestOptimized {
                 .body("$",hasKey("message"))
                 .body("$",hasKey("data"))
                 .body("data.mst_oem.size()",equalTo(2))
+                .body("data.mst_model.size()", greaterThan(0))
                 .body("data.mst_oem.id",everyItem(notNullValue()))
                 .body("data.mst_oem.name",everyItem(notNullValue()))
                 .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-schema/MasterAPIResponseSchema.json"));

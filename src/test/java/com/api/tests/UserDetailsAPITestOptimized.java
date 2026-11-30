@@ -1,13 +1,8 @@
 package com.api.tests;
 
 import com.api.constant.Role;
-import com.api.utils.AuthTokenProvider;
-import com.api.utils.ConfigManager;
 import com.api.utils.SpecUtil;
-import io.restassured.http.ContentType;
-import io.restassured.http.Header;
 import io.restassured.module.jsv.JsonSchemaValidator;
-import org.hamcrest.Matchers;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
