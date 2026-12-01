@@ -6,7 +6,6 @@ import com.api.response.model.CreateJobResponseModel;
 import com.database.dao.*;
 import com.database.model.*;
 import io.restassured.module.jsv.JsonSchemaValidator;
-import io.restassured.response.Response;
 import org.hamcrest.Matchers;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -20,7 +19,7 @@ import static com.api.utils.SpecUtil.requestSpecWithAuth;
 import static com.api.utils.SpecUtil.responseSpec_OK;
 import static io.restassured.RestAssured.given;
 
-public class CreateJobAPIwithDBvalidationTest2 {
+public class CreateJobAPIwithDBvalidationWithResponseModelTest {
 
     private CreateJobPayload createJobPayload;
     private Customer customer;
