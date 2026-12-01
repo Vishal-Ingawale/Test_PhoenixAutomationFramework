@@ -1,8 +1,7 @@
 package com.api.tests.datadriven;
 
-import com.api.model.UserCredentials;
+import com.api.request.model.UserCredentials;
 import com.api.utils.SpecUtil;
-import com.dataproviders.api.bean.UserBean;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
 import org.testng.annotations.Test;

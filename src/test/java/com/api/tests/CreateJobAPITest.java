@@ -1,7 +1,7 @@
 package com.api.tests;
 
 import com.api.constant.Role;
-import com.api.model.*;
+import com.api.request.model.*;
 import com.api.utils.AuthTokenProvider;
 import com.api.utils.ConfigManager;
 import io.restassured.http.ContentType;

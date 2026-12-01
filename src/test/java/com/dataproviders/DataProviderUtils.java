@@ -1,7 +1,7 @@
 package com.dataproviders;
 
-import com.api.model.CreateJobPayload;
-import com.api.model.UserCredentials;
+import com.api.request.model.CreateJobPayload;
+import com.api.request.model.UserCredentials;
 import com.api.utils.*;
 import com.database.dao.CreateJobPayloadDataDao;
 import com.dataproviders.api.bean.CreateJobBean;

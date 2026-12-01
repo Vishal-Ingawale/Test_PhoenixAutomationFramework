@@ -60,6 +60,9 @@ public class CreateJobPayloadDataDao {
                     				LIMIT 5;
                     """;
 
+    private CreateJobPayloadDataDao(){
+    }
+
     public static List<CreateJobBean> getCreateJobPayloadData(){
         // need the connection --- DatabaseManager
         Connection conn = null;
