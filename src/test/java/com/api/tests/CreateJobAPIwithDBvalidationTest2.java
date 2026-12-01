@@ -3,12 +3,8 @@ package com.api.tests;
 import com.api.constant.Role;
 import com.api.request.model.*;
 import com.api.response.model.CreateJobResponseModel;
-import com.database.dao.CustomerAddressDao;
-import com.database.dao.CustomerDao;
-import com.database.dao.CustomerProductDao;
-import com.database.model.CustomerAddressDBModel;
-import com.database.model.CustomerDBModel;
-import com.database.model.CustomerProductDBModel;
+import com.database.dao.*;
+import com.database.model.*;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 import org.hamcrest.Matchers;
@@ -35,11 +31,11 @@ public class CreateJobAPIwithDBvalidationTest2 {
     public void setup() {
         customer = new Customer("Vishal", "Ingawale", "9665431543", "", "vishal96ingawale@gmail.com", "");
         customerAddress = new CustomerAddress("F:5", "Moraya Krupa", "Sudarshan Nagar", "Chinchwad", "Pune", "411033", "India", "Maharashtra");
-        customerProduct = new CustomerProduct("2025-11-24T18:30:00.000Z", "15991432448427", "15991432448427", "15991432448427", "2025-11-24T18:30:00.000Z", 1, 1);
+        customerProduct = new CustomerProduct("2025-11-24T18:30:00.000Z", "15991432448489", "15991432448489", "15991432448489", "2025-11-24T18:30:00.000Z", 1, 1);
         Problems problems = new Problems(1, "Battery Issue");
         List<Problems> problemList = new ArrayList<Problems>();
         problemList.add(problems);
-        createJobPayload = new CreateJobPayload(0, 2, 1, 1, customer, customerAddress, customerProduct, problemList);
+        createJobPayload = new CreateJobPayload(1, 2, 1, 1, customer, customerAddress, customerProduct, problemList);
     }
 
     @Test(description = "Verify if the create job api is able to create inwarranty job", groups = {"api", "smoke", "regression"})
@@ -90,5 +86,17 @@ public class CreateJobAPIwithDBvalidationTest2 {
         Assert.assertEquals(customerProductDBData.getDop(), customerProduct.getDop().substring(0, 10));
         Assert.assertEquals(customerProductDBData.getPopurl(), customerProduct.getPopurl());
         Assert.assertEquals(customerProductDBData.getMst_model_id(), customerProduct.getMst_model_id());
+
+        JobHeadModel jobHeadDataFromDB = JobHeadDao.getDataFromJobHead(customerId);
+        Assert.assertEquals(jobHeadDataFromDB.getMst_oem_id(),createJobPayload.getMst_oem_id());
+        Assert.assertEquals(jobHeadDataFromDB.getMst_service_location_id(),createJobPayload.getMst_service_location_id());
+        Assert.assertEquals(jobHeadDataFromDB.getMst_warrenty_status_id(),createJobPayload.getMst_warrenty_status_id());
+        Assert.assertEquals(jobHeadDataFromDB.getMst_platform_id(),createJobPayload.getMst_platform_id());
+
+        int tr_job_head_id = createJobResponseModel.getData().getId();
+        MapJobProblemModel jobDataFromDB = MapJobProblemDao.getProblemDetails(tr_job_head_id);
+        Assert.assertEquals(jobDataFromDB.getMst_problem_id(), createJobPayload.getProblems().get(0).getId());
+        Assert.assertEquals(jobDataFromDB.getRemark(), createJobPayload.getProblems().get(0).getRemark());
+
     }
 }
