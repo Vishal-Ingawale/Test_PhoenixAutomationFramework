@@ -1,6 +1,6 @@
 package com.api.tests;
 
-import com.api.model.UserCredentials;
+import com.api.request.model.UserCredentials;
 import com.api.utils.ConfigManager;
 import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;

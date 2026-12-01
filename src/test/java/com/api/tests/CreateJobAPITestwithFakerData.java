@@ -1,15 +1,15 @@
 package com.api.tests;
 
 import com.api.constant.Role;
-import com.api.model.*;
-import com.api.utils.AuthTokenProvider;
-import com.api.utils.ConfigManager;
+import com.api.request.model.*;
+import com.api.response.model.*;
+import com.api.request.model.CreateJobPayload;
+import com.api.request.model.Customer;
 import com.api.utils.FakerDataGenerator;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
 import com.database.model.CustomerAddressDBModel;
 import com.database.model.CustomerDBModel;
-import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
 import org.testng.Assert;

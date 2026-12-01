@@ -1,9 +1,6 @@
 package com.database.dao;
 
-import com.api.model.Customer;
-import com.database.model.CustomerDBModel;
 import com.database.model.CustomerProductDBModel;
-import org.testng.Assert;
 
 import java.sql.SQLException;
 

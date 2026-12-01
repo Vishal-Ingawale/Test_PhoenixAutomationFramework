@@ -1,4 +1,4 @@
-package com.api.model;
+package com.api.request.model;
 
 public class CustomerProduct {
     private String dop;

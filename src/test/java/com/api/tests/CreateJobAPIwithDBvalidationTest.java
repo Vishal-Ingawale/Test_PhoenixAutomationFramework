@@ -1,7 +1,8 @@
 package com.api.tests;
 
 import com.api.constant.Role;
-import com.api.model.*;
+import com.api.request.model.*;
+import com.api.response.model.*;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
 import com.database.dao.CustomerProductDao;

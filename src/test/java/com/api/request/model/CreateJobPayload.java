@@ -1,6 +1,5 @@
-package com.api.model;
+package com.api.request.model;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class CreateJobPayload {

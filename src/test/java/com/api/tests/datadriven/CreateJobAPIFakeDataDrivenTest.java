@@ -1,7 +1,7 @@
 package com.api.tests.datadriven;
 
 import com.api.constant.Role;
-import com.api.model.CreateJobPayload;
+import com.api.request.model.CreateJobPayload;
 import com.api.utils.AuthTokenProvider;
 import com.api.utils.ConfigManager;
 import io.restassured.http.ContentType;
