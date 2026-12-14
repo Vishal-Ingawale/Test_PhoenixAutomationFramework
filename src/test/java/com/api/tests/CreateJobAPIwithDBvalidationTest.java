@@ -35,11 +35,11 @@ public class CreateJobAPIwithDBvalidationTest {
     public void setup() {
         customer = new Customer("Vishal", "Ingawale", "9665431543", "", "vishal96ingawale@gmail.com", "");
         customerAddress = new CustomerAddress("F:5", "Moraya Krupa", "Sudarshan Nagar", "Chinchwad", "Pune", "411033", "India", "Maharashtra");
-        customerProduct = new CustomerProduct("2025-11-24T18:30:00.000Z", "15991432448431", "15991432448431", "15991432448431", "2025-11-24T18:30:00.000Z", 1, 1);
+        customerProduct = new CustomerProduct("2025-11-24T18:30:00.000Z", "15991432448557", "15991432448557", "15991432448557", "2025-11-24T18:30:00.000Z", 1, 1);
         Problems problems = new Problems(1, "Battery Issue");
         List<Problems> problemList = new ArrayList<Problems>();
         problemList.add(problems);
-        createJobPayload = new CreateJobPayload(0, 2, 1, 1, customer, customerAddress, customerProduct, problemList);
+        createJobPayload = new CreateJobPayload(1, 2, 1, 1, customer, customerAddress, customerProduct, problemList);
     }
 
     @Test(description = "Verify if the create job api is able to create inwarranty job", groups = {"api", "smoke", "regression"})
