@@ -1,8 +1,10 @@
 package com.api.tests;
 
 import com.api.constant.Role;
+import com.api.services.UserService;
 import com.api.utils.SpecUtil;
 import io.restassured.module.jsv.JsonSchemaValidator;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
@@ -10,14 +12,18 @@ import java.io.IOException;
 import static io.restassured.RestAssured.given;
 
 public class UserDetailsAPITestOptimized {
+    private UserService userService;
+
+    @BeforeMethod(description = "Setting up the UserService instance")
+    public void setup(){
+        userService = new UserService();
+    }
 
     @Test(description = "Verify if the userdetails api response is shown correctly", groups={"api","smoke","regression"})
     public void userDetailsAPITest() throws IOException {
-        given()
-                .spec(SpecUtil.requestSpecWithAuth(Role.FD))
-                .when()
-                .get("userdetails")
-                .then()
+        UserService userService = new UserService();
+        userService.userDetails(Role.FD)
+        .then()
                 .spec(SpecUtil.responseSpec_OK())
                 .and()
                 .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-schema/UserDetailsResponseSchema.json"));

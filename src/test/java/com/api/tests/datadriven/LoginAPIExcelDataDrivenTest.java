@@ -1,26 +1,30 @@
 package com.api.tests.datadriven;
 
+import com.api.services.AuthService;
 import com.api.utils.SpecUtil;
 import com.dataproviders.api.bean.UserBean;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;
 
 public class LoginAPIExcelDataDrivenTest {
+    private AuthService authService;
+
+    @BeforeMethod(description = "Setting up the Auth service reference")
+    public void setup() {
+        authService = new AuthService();
+    }
 
     @Test(description = "Verifying if login api is working for FD user",
             groups = {"api", "regression", "datadriven"},
             dataProviderClass = com.dataproviders.DataProviderUtils.class,
             dataProvider = "LoginAPIExcelDataProvider"
-            )
+    )
     public void loginAPITest(UserBean userBean) {
-
-        given()
-                .spec(SpecUtil.requestSpec(userBean))
-                .when()
-                .post("login")
+        authService.login(userBean)
                 .then()
                 .spec(SpecUtil.responseSpec_OK())
                 .body("message", Matchers.equalTo("Success"))
