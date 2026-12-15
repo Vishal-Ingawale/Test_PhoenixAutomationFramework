@@ -5,13 +5,23 @@ import com.api.request.model.UserCredentials;
 import io.restassured.http.ContentType;
 import org.hamcrest.Matchers;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 import static io.restassured.RestAssured.*;
 
 public class AuthTokenProvider {
+
+    private static Map<Role,String> tokenCache = new ConcurrentHashMap<Role,String>();
     private AuthTokenProvider(){
     }
 
     public static String getToken(Role role){
+
+        if (tokenCache.containsKey(role)){
+            return tokenCache.get(role);
+        }
         UserCredentials userCredentials = null;
         if (role == Role.FD){
             userCredentials = new UserCredentials("iamfd","password");
@@ -39,7 +49,7 @@ public class AuthTokenProvider {
                 .body()
                 .jsonPath()
                 .getString("data.token");
-        System.out.println(token);
+        tokenCache.put(role,token);
         return token;
     }
 }
