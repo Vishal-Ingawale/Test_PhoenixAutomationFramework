@@ -3,6 +3,7 @@ package com.api.tests;
 import com.api.constant.Role;
 import com.api.request.model.*;
 import com.api.response.model.*;
+import com.api.services.JobService;
 import com.database.dao.CustomerAddressDao;
 import com.database.dao.CustomerDao;
 import com.database.dao.CustomerProductDao;
@@ -30,24 +31,23 @@ public class CreateJobAPIwithDBvalidationTest {
     private Customer customer;
     private CustomerAddress customerAddress;
     private CustomerProduct customerProduct;
+    private JobService jobService;
 
-    @BeforeMethod(description = "Creating create job api request payload")
+    @BeforeMethod(description = "Creating create job api request payload and instantiating the JobService")
     public void setup() {
         customer = new Customer("Vishal", "Ingawale", "9665431543", "", "vishal96ingawale@gmail.com", "");
         customerAddress = new CustomerAddress("F:5", "Moraya Krupa", "Sudarshan Nagar", "Chinchwad", "Pune", "411033", "India", "Maharashtra");
-        customerProduct = new CustomerProduct("2025-11-24T18:30:00.000Z", "15991432448557", "15991432448557", "15991432448557", "2025-11-24T18:30:00.000Z", 1, 1);
+        customerProduct = new CustomerProduct("2025-11-24T18:30:00.000Z", "15991432448555", "15991432448555", "15991432448555", "2025-11-24T18:30:00.000Z", 1, 1);
         Problems problems = new Problems(1, "Battery Issue");
         List<Problems> problemList = new ArrayList<Problems>();
         problemList.add(problems);
         createJobPayload = new CreateJobPayload(1, 2, 1, 1, customer, customerAddress, customerProduct, problemList);
+        jobService = new JobService();
     }
 
     @Test(description = "Verify if the create job api is able to create inwarranty job", groups = {"api", "smoke", "regression"})
     public void createJobAPITest() throws SQLException {
-        Response response = given()
-                .spec(requestSpecWithAuth(Role.FD, createJobPayload))
-                .when()
-                .post("/job/create")
+        Response response = jobService.createJob(Role.FD,createJobPayload)
                 .then()
                 .spec(responseSpec_OK())
                 .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("response-schema/CreateJobAPIResponseSchema.json"))
