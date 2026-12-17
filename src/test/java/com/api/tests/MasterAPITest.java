@@ -1,28 +1,28 @@
 package com.api.tests;
 
 import com.api.constant.Role;
+import com.api.services.MasterService;
 import com.api.utils.AuthTokenProvider;
 import com.api.utils.ConfigManager;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import static org.hamcrest.Matchers.*;
 
 public class MasterAPITest {
+    private MasterService masterService;
 
-    @Test
+    @BeforeMethod(description = "Instantiating the master service object")
+    public void setup(){
+        masterService = new MasterService();
+    }
+
+    @Test(description = "Verifying if master api is giving correct response", groups ={"api","smoke","regression"})
     public void masterAPITest(){
-        RestAssured.given()
-                .baseUri(ConfigManager.getProperty("BASE_URI"))
-                .and()
-                .header("Authorization", AuthTokenProvider.getToken(Role.FD))
-                .and()
-                .contentType("")
-                .log().all()
-                .when()
-                .post("master")   //default content-type application/url-formencoded
+        masterService.master(Role.FD)
                 .then()
                 .log().all()
                 .statusCode(200)
