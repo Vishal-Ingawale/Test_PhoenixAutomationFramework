@@ -3,6 +3,8 @@ package com.api.utils;
 import com.api.request.model.*;
 import com.api.request.model.*;
 import com.dataproviders.api.bean.CreateJobBean;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,11 +12,13 @@ import java.util.List;
 public class CreateJobBeanMapper {
     //we will giving the bean and it will create the payload for CreateJobAPI
     //Util class
+    private static final Logger LOGGER = LogManager.getLogger(CreateJobBeanMapper.class);
 
     private CreateJobBeanMapper() {
     }
 
     public static CreateJobPayload mapper(CreateJobBean bean) {
+        LOGGER.info("Converting the Create job bean {} to CreateJobPayload",bean);
         //Bean ---> CreateJobPayload object
         int mstServiceLocationId = Integer.parseInt(bean.getMst_service_location_id());
         int mstPlatformId = Integer.parseInt(bean.getMst_platform_id());
@@ -53,7 +57,7 @@ public class CreateJobBeanMapper {
         problemList.add(problem);
 
         CreateJobPayload payload = new CreateJobPayload(mstServiceLocationId, mstPlatformId, mstWarrantyStatusId, mstOemId, customer, address, product, problemList);
-
+        LOGGER.info("Converted the bean to CreateJobPayload {}",payload);
         return payload;
     }
 }
