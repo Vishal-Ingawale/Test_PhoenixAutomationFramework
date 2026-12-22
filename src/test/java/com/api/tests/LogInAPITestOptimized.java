@@ -3,6 +3,7 @@ package com.api.tests;
 import com.api.request.model.UserCredentials;
 import com.api.services.AuthService;
 import com.api.utils.SpecUtil;
+import com.dataproviders.api.bean.UserBean;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 import org.hamcrest.Matchers;
@@ -15,12 +16,12 @@ import static io.restassured.RestAssured.given;
 
 public class LogInAPITestOptimized {
 
-    private UserCredentials userCredentials;
+    private UserBean userCredentials;
     private AuthService authService;
 
     @BeforeMethod(description = "Create the payload for the Login api")
     public void setup() {
-        userCredentials = new UserCredentials("iamfd", "password");
+        userCredentials = new UserBean("iamfd", "password");
         authService = new AuthService();
     }
 

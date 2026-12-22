@@ -2,6 +2,8 @@ package com.database.dao;
 
 import com.database.DatabaseManager;
 import com.database.model.CustomerProductDBModel;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,6 +11,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class CustomerProductDao {
+    private static final Logger LOGGER = LogManager.getLogger(CustomerProductDao.class);
     private static final String PRODUCT_QUERY =
             """
                     select * from tr_customer_product
@@ -22,9 +25,11 @@ public class CustomerProductDao {
     public static CustomerProductDBModel getProductInfoFromDB(int tr_customer_product_id){
         CustomerProductDBModel customerProductDBModel = null;
         try {
+            LOGGER.info("Getting the connection from the database manager");
             Connection conn = DatabaseManager.getConnection();
             PreparedStatement ps = conn.prepareStatement(PRODUCT_QUERY);
             ps.setInt(1,tr_customer_product_id);
+            LOGGER.info("Executing the SQL query", PRODUCT_QUERY);
             ResultSet rs = ps.executeQuery();
             while (rs.next()){
                 customerProductDBModel = new CustomerProductDBModel(rs.getInt("id"),
@@ -37,7 +42,7 @@ public class CustomerProductDao {
                         rs.getString("serial_number"));
             }
         } catch (SQLException e) {
-            System.err.print(e.getMessage());
+            LOGGER.error("Cannot convert the ResultSet to the customerProductDBModel bean", e);
         }
         return customerProductDBModel;
     }
