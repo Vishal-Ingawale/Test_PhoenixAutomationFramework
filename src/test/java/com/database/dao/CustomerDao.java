@@ -2,13 +2,15 @@ package com.database.dao;
 
 import com.database.DatabaseManager;
 import com.database.model.CustomerDBModel;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.sql.*;
 
 public class CustomerDao {
     //Execute the query for tr_customer table! which will get the details of customer
     private static final String CUSTOMER_DETAIL_QUERY = "Select * from tr_customer where id= ?";
-
+    private static final Logger LOGGER = LogManager.getLogger(CustomerDao.class);
     private CustomerDao(){
     }
 
@@ -16,9 +18,11 @@ public class CustomerDao {
         CustomerDBModel customerDBModel = null;
 
         try {
+            LOGGER.info("Getting the connection from the database manager");
             Connection conn = DatabaseManager.getConnection();
             PreparedStatement preparedStatement = conn.prepareStatement(CUSTOMER_DETAIL_QUERY);
             preparedStatement.setInt(1,customerId);
+            LOGGER.info("Executing the SQL query", CUSTOMER_DETAIL_QUERY);
             ResultSet resultSet = preparedStatement.executeQuery();
             while(resultSet.next()){
                 customerDBModel = new CustomerDBModel(
@@ -33,7 +37,7 @@ public class CustomerDao {
                         );
             }
         } catch (SQLException e) {
-            System.err.print(e.getMessage());
+            LOGGER.error("Cannot convert the ResultSet to the CustomerDBModel bean", e);
         }
         return customerDBModel;
     }

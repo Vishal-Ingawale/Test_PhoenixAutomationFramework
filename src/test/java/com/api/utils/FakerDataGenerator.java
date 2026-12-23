@@ -3,6 +3,8 @@ package com.api.utils;
 import com.api.request.model.*;
 import com.api.request.model.*;
 import com.github.javafaker.Faker;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.*;
 
@@ -14,11 +16,14 @@ public class FakerDataGenerator {
     private final static int MST_OEM_ID = 1;
     private final static int PRODUCT_ID = 1;
     private final static int MST_MODEL_ID = 1;
+    private static final Logger LOGGER = LogManager.getLogger(FakerDataGenerator.class);
+
 
     private FakerDataGenerator() {
     }
 
     public static CreateJobPayload generateFakeCreateJobData() {
+        LOGGER.info("Generating the fake payload for create job");
         Customer customer = generateFakeCustomerData();
         CustomerAddress customerAddress = generateFakeCustomerAddressData();
         CustomerProduct customerProduct = generateFakeCustomerProduct();
@@ -28,6 +33,7 @@ public class FakerDataGenerator {
     }
 
     public static Iterator<CreateJobPayload> generateFakeCreateJobData(int count) {
+        LOGGER.info("Generating the fake {} payloads for  create job", count);
         List<CreateJobPayload> payloadList = new ArrayList<CreateJobPayload>();
         for (int i=1; i<=count; i++) {
             Customer customer = generateFakeCustomerData();

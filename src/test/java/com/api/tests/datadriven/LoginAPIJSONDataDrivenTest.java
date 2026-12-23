@@ -3,6 +3,7 @@ package com.api.tests.datadriven;
 import com.api.request.model.UserCredentials;
 import com.api.services.AuthService;
 import com.api.utils.SpecUtil;
+import com.dataproviders.api.bean.UserBean;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
 import org.testng.annotations.BeforeMethod;
@@ -23,7 +24,7 @@ public class LoginAPIJSONDataDrivenTest {
             dataProviderClass = com.dataproviders.DataProviderUtils.class,
             dataProvider = "LoginAPIJsonDataProvider"
     )
-    public void loginAPITest(UserCredentials userCredentials) {
+    public void loginAPITest(UserBean userCredentials) {
         authService.login(userCredentials)
                 .then()
                 .spec(SpecUtil.responseSpec_OK())
