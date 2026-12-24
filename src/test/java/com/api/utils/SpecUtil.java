@@ -20,10 +20,7 @@ public class SpecUtil {
                 .setBaseUri(getProperty("BASE_URI"))
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
-                .log(LogDetail.URI)
-                .log(LogDetail.METHOD)
-                .log(LogDetail.HEADERS)
-                .log(LogDetail.BODY)
+                .addFilter(new SensitiveDataFilter())
                 .build();
         return request;
     }
@@ -36,9 +33,6 @@ public class SpecUtil {
                 .setAccept(ContentType.JSON)
                 .setBody(payload)
                 .addFilter(new SensitiveDataFilter())
-                .log(LogDetail.URI)
-                .log(LogDetail.METHOD)
-                .log(LogDetail.HEADERS)
                 .build();
         return requestSpecification;
     }
@@ -49,10 +43,7 @@ public class SpecUtil {
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
                 .addHeader("Authorization", AuthTokenProvider.getToken(role))
-                .log(LogDetail.URI)
-                .log(LogDetail.METHOD)
-                .log(LogDetail.HEADERS)
-                .log(LogDetail.BODY)
+                .addFilter(new SensitiveDataFilter())
                 .build();
         return requestSpecification;
     }
@@ -64,6 +55,7 @@ public class SpecUtil {
                 .setAccept(ContentType.JSON)
                 .addHeader("Authorization", AuthTokenProvider.getToken(role))
                 .setBody(payload)
+                .addFilter(new SensitiveDataFilter())
                 .build();
         return requestSpecification;
     }
