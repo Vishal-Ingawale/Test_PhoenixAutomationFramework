@@ -13,12 +13,13 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import java.sql.SQLException;
 
 import static com.api.utils.SpecUtil.responseSpec_OK;
-
+@Listeners(com.listeners.APITestListener.class)
 public class CreateJobAPITestwithFakerData {
 
     private CreateJobPayload createJobPayload;

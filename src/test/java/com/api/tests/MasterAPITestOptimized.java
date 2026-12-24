@@ -5,10 +5,11 @@ import com.api.utils.SpecUtil;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import static org.hamcrest.Matchers.*;
-
+@Listeners(com.listeners.APITestListener.class)
 public class MasterAPITestOptimized {
     @Test(description = "Verify if the master api is giving correct response", groups={"api","smoke","regression"})
     public void masterAPITest(){
