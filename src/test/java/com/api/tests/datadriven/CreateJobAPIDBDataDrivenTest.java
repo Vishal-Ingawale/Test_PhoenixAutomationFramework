@@ -7,6 +7,7 @@ import com.api.utils.AuthTokenProvider;
 import com.api.utils.ConfigManager;
 import io.restassured.http.ContentType;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import static com.api.utils.SpecUtil.responseSpec_OK;
@@ -15,11 +16,10 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.startsWith;
 
+@Listeners(com.listeners.APITestListener.class)
 public class CreateJobAPIDBDataDrivenTest {
-
     private CreateJobPayload createJobPayload;
     private JobService jobService;
-
 
     @BeforeMethod(description = "Instantiating the job Service")
     public void setup() {

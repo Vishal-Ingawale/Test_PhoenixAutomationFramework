@@ -10,6 +10,7 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import java.sql.SQLException;
@@ -19,7 +20,7 @@ import java.util.List;
 import static com.api.utils.SpecUtil.requestSpecWithAuth;
 import static com.api.utils.SpecUtil.responseSpec_OK;
 import static io.restassured.RestAssured.given;
-
+@Listeners(com.listeners.APITestListener.class)
 public class CreateJobAPIwithDBvalidationWithResponseModelTest {
 
     private CreateJobPayload createJobPayload;

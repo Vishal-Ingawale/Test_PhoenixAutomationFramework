@@ -9,10 +9,11 @@ import com.api.utils.SpecUtil;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;
-
+@Listeners(com.listeners.APITestListener.class)
 public class CountAPITestOptimized {
     private DashboardService dashboardService;
 
