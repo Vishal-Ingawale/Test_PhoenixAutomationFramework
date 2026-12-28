@@ -1,22 +1,37 @@
 package com.api.tests;
 
 import com.api.constant.Role;
+import com.api.services.MasterService;
 import com.api.utils.SpecUtil;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import static org.hamcrest.Matchers.*;
+
+@Epic("Job Management")
+@Feature("Master API")
 @Listeners(com.listeners.APITestListener.class)
 public class MasterAPITestOptimized {
+    private MasterService masterService;
+
+    @BeforeMethod(description = "Instantiating the master service object")
+    public void setup(){
+        masterService = new MasterService();
+    }
+
+    @Story("Master API Should bring OEM details, Problem type, Warranty Status")
+    @Description("Verify if the master api is giving correct response")
     @Test(description = "Verify if the master api is giving correct response", groups={"api","smoke","regression"})
     public void masterAPITest(){
-        RestAssured.given()
-                .spec(SpecUtil.requestSpecWithAuth(Role.FD))
-                .when()
-                .post("master")   //default content-type application/url-formencoded
+        masterService.master(Role.FD)
                 .then()
                 .spec(SpecUtil.responseSpec_OK())
                 .body("message",Matchers.equalTo("Success"))
@@ -36,9 +51,10 @@ public class MasterAPITestOptimized {
     public void invalidTokenMasterAPITest(){
         RestAssured.given()
                 .spec(SpecUtil.requestSpec())
-                .log().all()
+                .log()
+                .all()
                 .when()
-                .post("master")   //default content-type application/url-formencoded
+                .post("master")
                 .then()
                 .spec(SpecUtil.responseSpec_TEXT(401));
     }

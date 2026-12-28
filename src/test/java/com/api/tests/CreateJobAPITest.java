@@ -4,6 +4,10 @@ import com.api.constant.Role;
 import com.api.request.model.*;
 import com.api.services.JobService;
 import com.api.utils.SpecUtil;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.hamcrest.Matchers;
 import org.testng.annotations.BeforeMethod;
@@ -12,6 +16,9 @@ import org.testng.annotations.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+
+@Epic("Job Management")
+@Feature("Job Creation")
 @Listeners(com.listeners.APITestListener.class)
 public class CreateJobAPITest {
     private JobService jobService;
@@ -30,6 +37,8 @@ public class CreateJobAPITest {
         jobService = new JobService();
     }
 
+    @Story("FD should be able to create Job")
+    @Description("Verify if FD is able to use create job api and Inwarranty job is created")
     @Test(description = "Verify if the create job api is able to create inwarranty job", groups = {"api", "smoke", "regression"})
     public void createJobAPITest() {
         jobService.createJob(Role.FD, createJobPayload)
