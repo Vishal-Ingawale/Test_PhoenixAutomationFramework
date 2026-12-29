@@ -2,6 +2,7 @@ package com.database.dao;
 
 import com.database.DatabaseManager;
 import com.database.model.CustomerDBModel;
+import io.qameta.allure.Step;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -14,6 +15,7 @@ public class CustomerDao {
     private CustomerDao(){
     }
 
+    @Step("Retriving the customer information from DB for the specific customer id")
     public static CustomerDBModel getCustomerInfo(int customerId) {
         CustomerDBModel customerDBModel = null;
 

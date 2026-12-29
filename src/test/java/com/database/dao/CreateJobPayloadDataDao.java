@@ -2,6 +2,7 @@ package com.database.dao;
 
 import com.database.DatabaseManager;
 import com.dataproviders.api.bean.CreateJobBean;
+import io.qameta.allure.Step;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -66,6 +67,7 @@ public class CreateJobPayloadDataDao {
     private CreateJobPayloadDataDao(){
     }
 
+    @Step("Retriving the CreateJob payload data from Database")
     public static List<CreateJobBean> getCreateJobPayloadData(){
         // need the connection --- DatabaseManager
         Connection conn = null;

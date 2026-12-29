@@ -3,6 +3,7 @@ package com.api.utils;
 import com.api.request.model.*;
 import com.api.request.model.*;
 import com.dataproviders.api.bean.CreateJobBean;
+import io.qameta.allure.Step;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -17,6 +18,7 @@ public class CreateJobBeanMapper {
     private CreateJobBeanMapper() {
     }
 
+    @Step("Converting the CreateJobBean to the CreateJob payload for CreateJobAPI Test")
     public static CreateJobPayload mapper(CreateJobBean bean) {
         LOGGER.info("Converting the Create job bean {} to CreateJobPayload",bean);
         //Bean ---> CreateJobPayload object

@@ -1,5 +1,6 @@
 package com.listeners;
 
+import com.api.utils.AllureEnvironmentWriterUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.ITestContext;
@@ -42,6 +43,7 @@ public class APITestListener implements ITestListener {
 
     public void onStart(ITestContext context){
         LOGGER.info("********** Starting the Phoenix Framework **********");
+        AllureEnvironmentWriterUtil.createEnvironmentPropertiesFile();
     }
 
     public void onFinish(ITestContext context){

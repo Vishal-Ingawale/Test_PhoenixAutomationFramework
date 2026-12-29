@@ -3,6 +3,7 @@ package com.api.utils;
 import com.api.request.model.*;
 import com.api.request.model.*;
 import com.github.javafaker.Faker;
+import io.qameta.allure.Step;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -22,6 +23,7 @@ public class FakerDataGenerator {
     private FakerDataGenerator() {
     }
 
+    @Step("Generating Fake Create Job Data")
     public static CreateJobPayload generateFakeCreateJobData() {
         LOGGER.info("Generating the fake payload for create job");
         Customer customer = generateFakeCustomerData();
@@ -32,6 +34,7 @@ public class FakerDataGenerator {
         return payload;
     }
 
+    @Step("Generating multiple Fake Create Job Data with the count")
     public static Iterator<CreateJobPayload> generateFakeCreateJobData(int count) {
         LOGGER.info("Generating the fake {} payloads for  create job", count);
         List<CreateJobPayload> payloadList = new ArrayList<CreateJobPayload>();
@@ -46,6 +49,7 @@ public class FakerDataGenerator {
         return payloadList.iterator();
     }
 
+    @Step("Generating fake problem List for the create job payload")
     private static List<Problems> generateFakeProblemsList() {
         Random random = new Random();
         int problemId = random.nextInt(27)+1;
@@ -57,6 +61,7 @@ public class FakerDataGenerator {
         return problemsList;
     }
 
+    @Step("Generating fake customer product info")
     private static CustomerProduct generateFakeCustomerProduct() {
         String dop = DateTimeUtil.getTimeWithDaysAgo(10);
         String imeiSerialNumber = faker.numerify("###############");
@@ -66,6 +71,7 @@ public class FakerDataGenerator {
         return customerProduct;
     }
 
+    @Step("Generating fake customer Address info")
     private static CustomerAddress generateFakeCustomerAddressData() {
         String flatNumber = faker.numerify("###");
         String apartmentName = faker.address().streetName();
@@ -80,6 +86,7 @@ public class FakerDataGenerator {
         return customerAddress;
     }
 
+    @Step("Generating fake customer data info")
     private static Customer generateFakeCustomerData() {
         String fname = faker.name().firstName();
         String lname = faker.name().lastName();

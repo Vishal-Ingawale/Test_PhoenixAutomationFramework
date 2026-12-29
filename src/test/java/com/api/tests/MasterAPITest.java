@@ -13,16 +13,18 @@ import org.testng.annotations.Test;
 import static org.hamcrest.Matchers.*;
 
 public class MasterAPITest {
-    private MasterService masterService;
 
-    @BeforeMethod(description = "Instantiating the master service object")
-    public void setup(){
-        masterService = new MasterService();
-    }
 
     @Test(description = "Verifying if master api is giving correct response", groups ={"api","smoke","regression"})
     public void masterAPITest(){
-        masterService.master(Role.FD)
+        RestAssured.given()
+                .baseUri(ConfigManager.getProperty("BASE_URI"))
+                .and()
+                .header("Authorization","")
+                .and()
+                .contentType("")
+                .when()
+                .post("master")
                 .then()
                 .log().all()
                 .statusCode(200)

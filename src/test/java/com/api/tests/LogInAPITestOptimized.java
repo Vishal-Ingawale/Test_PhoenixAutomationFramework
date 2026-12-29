@@ -1,11 +1,13 @@
 package com.api.tests;
 
-import com.api.request.model.UserCredentials;
 import com.api.services.AuthService;
 import com.api.utils.SpecUtil;
 import com.dataproviders.api.bean.UserBean;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import io.restassured.module.jsv.JsonSchemaValidator;
-import io.restassured.response.Response;
 import org.hamcrest.Matchers;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -13,9 +15,9 @@ import org.testng.annotations.Test;
 
 import java.io.IOException;
 
-import static io.restassured.RestAssured.given;
-
 @Listeners(com.listeners.APITestListener.class)
+@Epic("User Management")
+@Feature("Authentication")
 public class LogInAPITestOptimized {
 
     private UserBean userCredentials;
@@ -27,6 +29,8 @@ public class LogInAPITestOptimized {
         authService = new AuthService();
     }
 
+    @Story("Valid user should be able to login into the System")
+    @Description("Verify if FD user is able to login via api")
     @Test(description = "Verifying if login api is working for FD user", groups = {"api", "regression", "smoke"})
     public void loginAPITest() throws IOException {
 
