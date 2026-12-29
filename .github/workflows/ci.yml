@@ -53,7 +53,7 @@ jobs:
             echo "env=${{ github.event.inputs.env || 'qa'}}" >> $GITHUB_OUTPUT
         
     - name: Execute Test Automation Framework
-      run: mvn clean test -DsuiteXmlFile="${{ github.event.inputs.suiteXmlFile }}"  -Denv="${{ github.event.inputs.env }}"
+      run: mvn clean test -DsuiteXmlFile="${{ steps.default.outputs.suiteXmlFile }}"  -Denv="${{ steps.default.outputs.env }}"
 
     - name: Generating Allure Report
       if: always()
