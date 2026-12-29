@@ -4,6 +4,7 @@ import com.api.utils.ConfigManager;
 import com.api.utils.EnvUtil;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import io.qameta.allure.Step;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -24,6 +25,7 @@ public class DatabaseManager {
 
     }
 
+    @Step("Initializing the database connection pool")
     private static void initializePool() {
         if (hikariDataSource == null) { //First check which all the parallel threads will enter
            LOGGER.warn("Database connection is not available.... creating hikariDatasource");
@@ -47,6 +49,7 @@ public class DatabaseManager {
         }
     }
 
+    @Step("Getting the Database connection")
     public static Connection getConnection() throws SQLException {
         Connection connection = null;
         if (hikariDataSource == null) {

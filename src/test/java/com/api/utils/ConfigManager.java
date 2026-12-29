@@ -1,5 +1,6 @@
 package com.api.utils;
 
+import io.qameta.allure.Story;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -51,6 +52,8 @@ public class ConfigManager {
             throw new RuntimeException("Failed to load config file: "+path,e);
         }
     }
+
+    @Story("Getting the Property value from the config file")
     public static String getProperty(String key){
         return properties.getProperty(key);
     }

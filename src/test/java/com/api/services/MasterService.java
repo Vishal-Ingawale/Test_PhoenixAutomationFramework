@@ -4,6 +4,7 @@ import com.api.constant.Role;
 import com.api.utils.AuthTokenProvider;
 import com.api.utils.ConfigManager;
 import com.api.utils.SpecUtil;
+import io.qameta.allure.Step;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.apache.logging.log4j.LogManager;
@@ -15,6 +16,7 @@ public class MasterService {
     private static final String MASTER_ENDPOINT = "/master";
     private static final Logger LOGGER = LogManager.getLogger(MasterService.class);
 
+    @Step("Making Master API Request")
     public Response master(Role role) {
         LOGGER.info("making request to {} the role {}", MASTER_ENDPOINT, role);
         Response response = given()

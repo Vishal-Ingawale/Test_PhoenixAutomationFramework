@@ -2,6 +2,7 @@ package com.database.dao;
 
 import com.database.DatabaseManager;
 import com.database.model.JobHeadModel;
+import io.qameta.allure.Step;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -21,6 +22,7 @@ public class JobHeadDao {
     private JobHeadDao(){
     }
 
+    @Step("Retriving the Job Head information from DB for the specific customer id")
     public static JobHeadModel getDataFromJobHead(int tr_customer_id){
         JobHeadModel jobHeadModel = null;
         try {

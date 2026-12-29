@@ -3,6 +3,7 @@ package com.api.utils;
 import com.api.constant.Role;
 import com.api.request.model.UserCredentials;
 import com.api.services.AuthService;
+import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -21,6 +22,7 @@ public class AuthTokenProvider {
     private AuthTokenProvider() {
     }
 
+    @Step("Getting the Auth Token for role")
     public static String getToken(Role role) {
 
         LOGGER.info("cheking if the token for {} is present in the cache", role);

@@ -2,6 +2,7 @@ package com.database.dao;
 
 import com.database.DatabaseManager;
 import com.database.model.MapJobProblemModel;
+import io.qameta.allure.Step;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -21,6 +22,7 @@ public class MapJobProblemDao {
     private MapJobProblemDao(){
     }
 
+    @Step("Retriving the Problem details information from DB for the specific job head id")
     public static MapJobProblemModel getProblemDetails(int tr_job_head_id){
         MapJobProblemModel mapJobProblemModel = null;
         try {
